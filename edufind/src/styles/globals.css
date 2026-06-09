@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap');
+@import './variables.css';
+@import "tailwindcss";
+
+:root {
+  --blue:       #1A56DB;
+  --blue-dk:    #1340A8;
+  --blue-lt:    #EBF2FF;
+  --blue-mid:   #D1E2FF;
+  --green:      #057A55;
+  --green-lt:   #DEF7EC;
+  --amber:      #B45309;
+  --amber-lt:   #FEF3C7;
+  --red:        #C81E1E;
+  --red-lt:     #FDE8E8;
+  --purple:     #5521B5;
+  --purple-lt:  #EDEBFE;
+  --shadow-sm:  0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.05);
+  --shadow-md:  0 4px 12px rgba(0,0,0,.08), 0 2px 4px rgba(0,0,0,.04);
+  --shadow-lg:  0 10px 30px rgba(0,0,0,.10), 0 4px 10px rgba(0,0,0,.05);
+  --nav-h:      64px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #F9FAFB;
+  color: #111827;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #D1D5DB; border-radius: 99px; }
+
+/* Hero dot pattern */
+.hero-pattern::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+/* Card hover */
+.college-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.college-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,.12);
+  border-color: #1A56DB !important;
+}
+
+/* Result card hover */
+.result-card {
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.result-card:hover {
+  transform: translateX(4px);
+  border-color: #1A56DB !important;
+}
+
+/* Toast animation */
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+.toast-enter { animation: slideUp 0.25s cubic-bezier(0.34,1.56,0.64,1) forwards; }

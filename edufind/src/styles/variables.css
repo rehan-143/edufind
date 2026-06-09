@@ -1,0 +1,18 @@
+:root {
+  --blue:       #1A56DB;
+  --blue-dk:    #1340A8;
+  --blue-lt:    #EBF2FF;
+  --blue-mid:   #D1E2FF;
+  --green:      #057A55;
+  --green-lt:   #DEF7EC;
+  --amber:      #B45309;
+  --amber-lt:   #FEF3C7;
+  --red:        #C81E1E;
+  --red-lt:     #FDE8E8;
+  --purple:     #5521B5;
+  --purple-lt:  #EDEBFE;
+  --shadow-sm:  0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.05);
+  --shadow-md:  0 4px 12px rgba(0,0,0,.08), 0 2px 4px rgba(0,0,0,.04);
+  --shadow-lg:  0 10px 30px rgba(0,0,0,.10), 0 4px 10px rgba(0,0,0,.05);
+  --nav-h:      62px;
+}

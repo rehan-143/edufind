@@ -23,14 +23,14 @@ export const useSavedStore = create<SavedStore>((set, get) => ({
       else next.add(college.id)
       return { saved: next }
     })
-    // Sync to DB if logged in
-    if (userId) {
+    // Sync to DB (the API returns 401 when logged out, which is fine)
+    try {
       await fetch('/api/saved', {
         method: isSaved ? 'DELETE' : 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ collegeId: college.id }),
       })
-    }
+    } catch {}
   },
 
   clearSaved: () => set({ saved: new Set() }),

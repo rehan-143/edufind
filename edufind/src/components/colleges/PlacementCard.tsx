@@ -9,10 +9,10 @@ export function PlacementCard({ college }: { college: College }) {
       <h3 className="text-base font-semibold text-gray-800 mb-4">Placement statistics 2024</h3>
       <div className="mb-6">
         <CollegeStats stats={[
-          { val: `${college.placement}%`, key: 'Placement rate' },
-          { val: college.avgPkg,          key: 'Average package' },
-          { val: `${highest} LPA`,        key: 'Highest package' },
-          { val: '75+',                   key: 'Companies visited' },
+          { value: `${college.placement}%`, label: 'Placement rate' },
+          { value: college.avgPkg,          label: 'Average package' },
+          { value: `${highest} LPA`,        label: 'Highest package' },
+          { value: '75+',                   label: 'Companies visited' },
         ]} />
       </div>
       <h3 className="text-sm font-semibold text-gray-800 mb-3">Top recruiters</h3>

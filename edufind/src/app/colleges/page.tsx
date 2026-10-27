@@ -89,7 +89,7 @@ export default function CollegesPage() {
             Find your <em>perfect</em><br />college in India
           </h1>
           <p style={{ fontSize: 17, color: 'rgba(255,255,255,0.75)', marginBottom: 32 }}>
-            Compare 500+ colleges — fees, placements, cutoffs, reviews
+            Compare 25+ colleges — fees, placements, cutoffs, reviews
           </p>
 
           {/* Search bar */}
@@ -120,7 +120,7 @@ export default function CollegesPage() {
 
           {/* Stats */}
           <div style={{ display:'flex', justifyContent:'center', gap: 40, marginTop: 32, flexWrap:'wrap' }}>
-            {[['500+','colleges'],['20+','states'],['4 exams','covered'],['Free','to use']].map(([v,l]) => (
+            {[['25+','colleges'],['20+','states'],['4 exams','covered'],['Free','to use']].map(([v,l]) => (
               <div key={l} style={{ color:'rgba(255,255,255,0.8)', fontSize:14, textAlign:'center' }}>
                 <strong style={{ display:'block', fontSize:22, color:'white', fontWeight:600 }}>{v}</strong>{l}
               </div>

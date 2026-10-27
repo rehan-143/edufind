@@ -2,7 +2,8 @@
 
 import { useState } from 'react'
 import { predictorData } from '../../data/predictor'
-import { PredictorResult } from '../../types/predictor'
+import { colleges } from '../../data/colleges'
+import { iitCutoffs } from '../../data/iitCutoffs'
 import { useToastStore } from '../../hooks/useToast'
 
 function getChanceColor(chance: number) {
@@ -11,12 +12,25 @@ function getChanceColor(chance: number) {
   return '#C81E1E'
 }
 
+type ResultRow = { name: string; loc: string; cutoff: string | number; chance: number }
+
+function getIitChance(rank: number, close: number) {
+  if (rank <= close) {
+    const ratio = rank / close
+    return ratio <= 0.8 ? 90 : Math.round(90 - ((ratio - 0.8) / 0.2) * 29)
+  }
+  return Math.round(40 - ((rank - close) / (close * 0.1)) * 25)
+}
+
 const EXAMS = ['JEE Main', 'JEE Advanced', 'CAT', 'GATE']
 
 export default function PredictorPage() {
   const [exam, setExam] = useState('')
   const [rank, setRank] = useState('')
-  const [results, setResults] = useState<PredictorResult[] | null>(null)
+  const [category, setCategory] = useState('OPEN')
+  const [gender, setGender] = useState('Male')
+  const [state, setState] = useState('Any state')
+  const [results, setResults] = useState<ResultRow[] | null>(null)
   const showToast = useToastStore(s => s.showToast)
 
   const run = () => {
@@ -24,8 +38,32 @@ export default function PredictorPage() {
       showToast('Please fill in both exam and rank', 'warning')
       return
     }
+    const r = parseInt(rank)
+    if (exam === 'JEE Advanced') {
+      const best = new Map<string, ResultRow & { close: number }>()
+      iitCutoffs.forEach(c => {
+        if (c.category !== category) return
+        if (gender === 'Male' && c.gender === 'Female-only') return
+        if (r > c.closeRank * 1.1) return
+        const college = colleges.find(x => x.id === c.collegeId)
+        if (!college) return
+        if (state !== 'Any state' && college.state !== state) return
+        const key = c.collegeId + c.branch
+        const old = best.get(key)
+        if (old && old.close >= c.closeRank) return
+        best.set(key, {
+          name: `${college.name} – ${c.branch}`,
+          loc: college.location,
+          cutoff: c.closeRank,
+          chance: getIitChance(r, c.closeRank),
+          close: c.closeRank,
+        })
+      })
+      setResults(Array.from(best.values()).sort((a, b) => a.close - b.close))
+      return
+    }
     const data = predictorData[exam] ?? []
-    setResults(data.filter(d => parseInt(rank) <= d.max))
+    setResults(data.filter(d => r <= d.max))
   }
 
   return (
@@ -102,16 +140,32 @@ export default function PredictorPage() {
               <label style={{ display: 'block', fontSize: 13, fontWeight: 600, color: '#374151', marginBottom: 8 }}>
                 Category
               </label>
-              <select style={{
+              <select value={category} onChange={e => setCategory(e.target.value)} style={{
                 width: '100%', padding: '11px 14px',
                 border: '1.5px solid #E5E7EB', borderRadius: 12,
                 fontSize: 14, fontFamily: 'inherit', color: '#374151',
                 background: 'white', cursor: 'pointer', outline: 'none',
               }}>
-                <option>General / OBC</option>
-                <option>SC</option>
-                <option>ST</option>
-                <option>EWS</option>
+                <option value="OPEN">General (OPEN)</option>
+                <option value="OBC-NCL">OBC-NCL</option>
+                <option value="SC">SC</option>
+                <option value="ST">ST</option>
+                <option value="EWS">EWS</option>
+              </select>
+            </div>
+            {/* Gender */}
+            <div>
+              <label style={{ display: 'block', fontSize: 13, fontWeight: 600, color: '#374151', marginBottom: 8 }}>
+                Gender
+              </label>
+              <select value={gender} onChange={e => setGender(e.target.value)} style={{
+                width: '100%', padding: '11px 14px',
+                border: '1.5px solid #E5E7EB', borderRadius: 12,
+                fontSize: 14, fontFamily: 'inherit', color: '#374151',
+                background: 'white', cursor: 'pointer', outline: 'none',
+              }}>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
               </select>
             </div>
             {/* State */}
@@ -119,7 +173,7 @@ export default function PredictorPage() {
               <label style={{ display: 'block', fontSize: 13, fontWeight: 600, color: '#374151', marginBottom: 8 }}>
                 Preferred State
               </label>
-              <select style={{
+              <select value={state} onChange={e => setState(e.target.value)} style={{
                 width: '100%', padding: '11px 14px',
                 border: '1.5px solid #E5E7EB', borderRadius: 12,
                 fontSize: 14, fontFamily: 'inherit', color: '#374151',
@@ -171,8 +225,7 @@ export default function PredictorPage() {
               <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
                 {results.map((r, i) => (
                   <div
-                    key={i}
-                    className="result-card"
+                    key={i} className="result-card"
                     style={{
                       background: 'white', border: '1.5px solid #E5E7EB',
                       borderRadius: 16, padding: '1.25rem 1.5rem',
